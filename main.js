@@ -692,7 +692,7 @@
     // the way down: a big drain pipe at the right end of the beam, lit from inside,
     // with a neon sign over it pointing in
     {
-      const pr = Math.round(H * (phone ? 0.07 : 0.09)), pcx = W - Math.round(pr * 0.35), pcy = ledge - pr;
+      const pr = Math.round(H * (phone ? 0.07 : 0.09)), pcx = W - Math.round(pr * 1.5), pcy = ledge - pr;   // the pipe reaches well out over the beam
       const body = bx.createLinearGradient(0, pcy - pr, 0, pcy + pr);
       body.addColorStop(0, '#6d7a74'); body.addColorStop(0.35, '#3a4541'); body.addColorStop(1, '#141a18');
       bx.fillStyle = body; bx.fillRect(pcx, pcy - pr - 2, W - pcx, pr * 2 + 2);
@@ -706,9 +706,10 @@
       for (let k = -2; k <= 2; k++) { bx.fillStyle = '#0c1210'; bx.fillRect(pcx - 1 + Math.abs(k), pcy + k * pr * 0.3, 2, 1); } // grate bars
       bx.fillStyle = '#88958f'; bx.fillRect(pcx, pcy - pr - 2, W - pcx, 1);
       // the sign: a dark box on a bracket, SEWER and an arrow in teal neon
-      const sw = Math.round(pr * 2.3), sh = Math.round(pr * 0.7), sx = W - sw - 4, sy = pcy - pr - sh - Math.round(pr * 0.5);
+      const sw = Math.round(pr * 2.3), sh = Math.round(pr * 0.7), sx = phone ? pcx - pr * 0.6 - sw : Math.min(W - sw - 4, pcx - Math.round(sw * 0.3)),
+        sy = phone ? pcy - Math.round(sh * 0.2) : pcy - pr - sh - Math.round(pr * 0.5);   // on a phone the text panel covers the air above the pipe, so the sign stands beside it
       bx.fillStyle = '#060c0b'; bx.fillRect(sx, sy, sw, sh);
-      bx.fillStyle = '#1b2724'; bx.fillRect(sx + Math.round(sw / 2), sy + sh, 1, pcy - pr - sy - sh - 2);
+      bx.fillStyle = '#1b2724'; if (phone) bx.fillRect(sx + Math.round(sw / 2), sy + sh, 1, ledge - sy - sh); else bx.fillRect(sx + Math.round(sw / 2), sy + sh, 1, pcy - pr - sy - sh - 2);
       // the glow goes in softly behind; the letters stay crisp on top
       ex.fillStyle = 'rgba(110,255,215,0.35)'; ex.fillRect(sx + 2, sy + 2, sw - 4, sh - 4);
       for (const ctx of [bx]) {

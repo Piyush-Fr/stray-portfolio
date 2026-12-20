@@ -593,3 +593,10 @@ a.tag:active { translate: -50% 3px; }
 /* who made the music, small at the foot of the last page */
 .music-credit { position: absolute; right: 16px; bottom: 10px; z-index: 6; margin: 0; font-size: 16px; color: #8fa8a1; }
 @media (max-width: 760px) { .music-credit { left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 132px); font-size: 14px; } }
+
+/* the rooftop's controls, drawn as the same key caps as the sewer's */
+.hud-keys .hk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 6px; color: var(--text); font-size: 22px; }
+.hk-g { display: inline-flex; align-items: center; gap: 6px; }
+.hk-g kbd + kbd { margin-left: -1px; }
+.hk-g kbd:last-of-type { margin-right: 4px; }
+@media (hover: none) { .hud-keys .hk { display: none; } }
