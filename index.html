@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Piyush Thakur | Developer</title>
+  <meta name="description" content="Piyush Thakur, developer. A portfolio you play through, on a neon rooftop.">
+  <meta name="theme-color" content="#030a09">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Piyush Thakur | Developer">
+  <meta property="og:description" content="A portfolio you play through: a black cat crosses a neon rooftop, a sewer of old TVs, a city of billboards and an overgrown factory.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vt323-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/piyush-thakur-560.webp" imagesrcset="assets/piyush-thakur-560.webp 560w, assets/piyush-thakur-1120.webp 1120w" imagesizes="(max-width: 760px) 80vw, 560px">
+  <link rel="stylesheet" href="style.css?v=52">
+</head>
+<body class="is-loading">
+
+  <!-- Loader -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="loader-face" aria-hidden="true"></canvas>
+      <p class="loader-title">Waking up the city</p>
+      <p class="loader-meta"><span id="loader-step">Generating world</span><span class="loader-num"><span id="loader-pct">0</span>%</span></p>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p class="loader-tip">Tip: a cat always lands on its feet.</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- Chapter 01: the rooftop -->
+  <section id="rooftop" class="scene" aria-labelledby="name">
+    <div class="stage" id="stage">
+      <div class="layer layer-back" id="layer-back">
+        <canvas id="city" class="px" aria-hidden="true"></canvas>
+        <h1 id="name" class="bb-logo"><img src="assets/piyush-thakur-560.webp" srcset="assets/piyush-thakur-560.webp 560w, assets/piyush-thakur-1120.webp 1120w" sizes="(max-width: 760px) 80vw, 560px" width="1400" height="927" alt="Piyush Thakur"></h1>
+        <canvas id="perch" class="fine" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="layer layer-front" id="layer-front">
+        <canvas id="terrace" class="px" aria-hidden="true"></canvas>
+        <canvas id="cat" class="fine" aria-hidden="true"></canvas>
+        <canvas id="terrace-fore" class="px" aria-hidden="true"></canvas>
+      </div>
+
+      <canvas class="crows px" id="crows" aria-hidden="true"></canvas>
+      <div class="dusk" id="dusk" aria-hidden="true"></div>
+      <div class="grit" aria-hidden="true"></div>
+
+      <header class="hud hud-top">
+        <p class="hud-who">Piyush Thakur <span>/ developer</span></p>
+        <div class="hud-stat"><p>Prologue: the rooftop</p><div class="hearts" role="img" aria-label="3 hearts left"></div></div>
+      </header>
+
+      <div class="hud hud-bottom">
+        <p class="hud-line">I build playful, hand-made things for the web.</p>
+        <p class="hud-keys"><span class="key-desk">A D walk, Shift run, Space jump</span><span class="key-touch">Use the pad to walk, run and jump</span></p>
+        <p class="hud-scroll" id="hud-scroll">Walk off either edge to follow the crows</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 1: the projects. A side-scrolling level under the city, ending at the televisions -->
+  <section id="sewer" class="scene off" aria-labelledby="ch2">
+    <div class="sewer-stage" id="sewer-stage">
+      <canvas id="sewer-bg" class="fine" aria-hidden="true"></canvas>
+      <div class="world" id="world">
+        <div class="hangers" id="hangers" aria-hidden="true"></div>
+
+      <header class="sewer-head">
+        <h2 id="ch2">Chapter 1: The Projects</h2>
+        <p class="sewer-line">Down in the sewer, everything I've built is still on air.</p>
+        <p class="tv-guide" id="tv-guide"><span class="tv-guide-arrow" aria-hidden="true">&darr;</span> <span class="key-desk">Click a glowing screen to see the project.</span><span class="key-touch">Walk past the screens, tap one to open it.</span></p>
+      </header>
+
+      <div class="controls" id="controls" aria-label="Controls">
+        <p class="ctl-row"><span class="keys"><kbd>A</kbd><kbd>D</kbd></span> Move</p>
+        <p class="ctl-row"><span class="keys"><kbd class="wide">Space</kbd></span> Jump</p>
+        <p class="ctl-row"><span class="keys"><kbd class="wide">Shift</kbd></span> Run faster</p>
+        <p class="ctl-touch">Use the pad to walk, run and jump</p>
+      </div>
+
+      <div class="wall" id="wall">
+        <div class="wall-row">
+          <div class="tv dead" aria-hidden="true" style="--w:12%;--r:3deg"><div class="tv-screen"></div></div>
+          <div class="tv catv" aria-hidden="true" style="--w:21%;--r:-2deg;--neon:#ff6fd8"><div class="tv-screen"><canvas id="cat-tv" width="48" height="36"></canvas></div></div>
+          <div class="tv dead" aria-hidden="true" style="--w:29%;--r:1deg"><div class="tv-screen"></div></div>
+          <div class="tv dead" aria-hidden="true" style="--w:17%;--r:-2deg"><div class="tv-screen"></div></div>
+          <div class="tv dead" aria-hidden="true" style="--w:13%;--r:2deg"><div class="tv-screen"></div></div>
+        </div>
+
+        <div class="wall-row">
+          <div class="tv dead" aria-hidden="true" style="--w:11%;--r:-3deg"><div class="tv-screen"></div></div>
+          <button class="tv" type="button" style="--w:30%;--r:-1deg" data-project="nihon">
+            <span class="tv-screen">
+              <canvas data-art="japan"></canvas>
+              <span class="tv-name">Nihon Urbanization</span>
+              <span class="tv-snip">Why some parts of Japan are emptying out faster than others.</span>
+              <span class="tv-stack">Published research paper</span>
+            </span>
+          </button>
+          <button class="tv" type="button" style="--w:28%;--r:1.5deg" data-project="sarima">
+            <span class="tv-screen">
+              <canvas data-art="chart"></canvas>
+              <span class="tv-name">Sales Forecast</span>
+              <span class="tv-snip">Four methods race to predict Adidas sales.</span>
+              <span class="tv-stack">Sales forecasting</span>
+            </span>
+          </button>
+          <button class="tv" type="button" style="--w:27%;--r:-2deg" data-project="sikkim">
+            <span class="tv-screen">
+              <canvas data-art="mountain"></canvas>
+              <span class="tv-name">Sikkim Tourism</span>
+              <span class="tv-snip">A travel guide app with a map and a chatbot.</span>
+              <span class="tv-stack">Mobile app</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="wall-row">
+          <button class="tv" type="button" style="--w:28%;--r:1deg" data-project="grindflow">
+            <span class="tv-screen">
+              <canvas data-art="pdf"></canvas>
+              <span class="tv-name">GrindFlow</span>
+              <span class="tv-snip">AI study companion: summaries and quizzes from your PDFs.</span>
+              <span class="tv-stack">Phone app &middot; AI</span>
+            </span>
+          </button>
+          <button class="tv tv-hero" type="button" style="--w:34%;--r:0deg" data-project="mypod">
+            <span class="tv-screen">
+              <canvas data-art="ipod"></canvas>
+              <span class="tv-name">myPod Pro</span>
+              <span class="tv-snip">The iPod, rebuilt in your browser: 3D Cover Flow and a click wheel.</span>
+              <span class="tv-stack">Music streaming &middot; web app</span>
+            </span>
+          </button>
+          <button class="tv" type="button" style="--w:28%;--r:-1.5deg" data-project="monovaluation">
+            <span class="tv-screen">
+              <canvas data-art="car"></canvas>
+              <span class="tv-name">Monovaluation</span>
+              <span class="tv-snip">Prices a used car from its make, age, mileage and engine.</span>
+              <span class="tv-stack">94% accurate prices</span>
+            </span>
+          </button>
+          <div class="tv dead" aria-hidden="true" style="--w:12%;--r:2deg"><div class="tv-screen"></div></div>
+        </div>
+      </div>
+
+      </div>
+      <canvas id="sewer-cat" class="fine" aria-hidden="true"></canvas>
+      <div class="grit" aria-hidden="true"></div>
+      <div class="hud sewer-hud"><p>Chapter 1: the projects</p><div class="hearts" role="img" aria-label="3 hearts left"></div></div>
+      <p class="level-toast" id="level-toast" role="status" aria-live="polite"></p>
+      <div class="title-card" id="title-card" aria-hidden="true"><span>Chapter 1</span><strong>The Projects</strong></div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: the experience. A neon city: she crosses a bridge over the elevated line,
+       past the billboards of the places I have worked -->
+  <section id="street" class="scene off" aria-labelledby="ch3">
+    <div class="city-stage" id="city-stage">
+      <canvas id="city-bg" class="fine" aria-hidden="true"></canvas>
+      <div class="city-world" id="city-world">
+        <a class="bb bb-aig" id="bb-aig" href="https://aignosis.in/" target="_blank" rel="noopener" aria-labelledby="aig-name">
+          <span class="bb-face"><canvas class="bb-px" aria-hidden="true"></canvas>
+            <span class="aig-mark" id="aig-name">Ai.gnosis</span>
+            <span class="bb-tag">AI-assisted developmental screening</span>
+          </span>
+        </a>
+        <div class="plate" id="plate-aig">
+          <p class="role-title">Web design intern</p>
+          <p class="role-text">Designed and built the front end for an AI-based developmental screening platform.</p>
+          <p class="role-stack">UI/UX · Web design · Front end</p>
+        </div>
+        <a class="bb bb-criv" id="bb-criv" href="https://full-messages-350654.framer.app/" target="_blank" rel="noopener" aria-labelledby="criv-name">
+          <span class="bb-face"><canvas class="bb-px" aria-hidden="true"></canvas>
+            <span class="criv-mark" id="criv-name">
+              <svg viewBox="0 0 30 20" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 2l6 3-6 3-6-3z M2 5v6l6 3V8 M14 5v6l-6 3"/><path d="M22 2l6 3-6 3-6-3z M16 5v6l6 3V8 M28 5v6l-6 3"/><path d="M15 9l6 3-6 3-6-3z M9 12v5l6 3v-5 M21 12v5l-6 3"/></g></svg>
+              <span>criv.media</span>
+            </span>
+            <span class="bb-tag">Branding through content</span>
+          </span>
+        </a>
+        <div class="plate" id="plate-criv">
+          <p class="role-title">UI/UX and web design</p>
+          <p class="role-text">User-centric designs and high-conversion responsive websites, built in Framer.</p>
+          <p class="role-stack">UI/UX · Framer · Web dev</p>
+        </div>
+      </div>
+      <canvas id="city-fx" class="fine" aria-hidden="true"></canvas>
+      <div class="grit" aria-hidden="true"></div>
+      <div class="hud city-hud"><p>Chapter 2: the experience</p></div>
+      <h2 class="sr-only" id="ch3">Chapter 2: The Experience</h2>
+      <div class="title-card" id="city-title" aria-hidden="true"><span>Chapter 2</span><strong>The Experience</strong></div>
+    </div>
+  </section>
+
+  <!-- The last stop: an old factory the jungle took back. Sun through the broken roof,
+       ferns through the floor, and the ways to reach me hanging from the trusses. -->
+  <section id="connect" class="scene off" aria-labelledby="conn-h">
+    <div class="conn-stage" id="conn-stage">
+      <canvas id="conn-bg" class="fine" aria-hidden="true"></canvas>
+      <div class="conn-world">
+        <a class="dest" id="dest" href="mailto:workwithpiyushth@gmail.com" aria-label="Email workwithpiyushth@gmail.com">
+          <canvas id="dest-led" aria-hidden="true"></canvas>
+        </a>
+        <h2 class="conn-h" id="conn-h">Start a conversation.</h2>
+        <p class="conn-hint" id="conn-hint"><span class="key-desk">Walk under a sign and press E, or click one.</span><span class="key-touch">Tap a sign to open it.</span></p>
+        <a class="tag" data-key="mail" href="mailto:workwithpiyushth@gmail.com" style="--x:.15;--hang:.34;--sw:5.2s">
+          <canvas class="tag-ico" data-ico="mail" aria-hidden="true"></canvas>
+          <span class="tag-name">Email</span><span class="tag-sub">workwithpiyushth<wbr>@gmail.com</span>
+        </a>
+        <a class="tag" data-key="in" href="https://www.linkedin.com/in/piyushthakur01" target="_blank" rel="noopener" style="--x:.39;--hang:.4;--sw:6.1s">
+          <canvas class="tag-ico" data-ico="in" aria-hidden="true"></canvas>
+          <span class="tag-name">LinkedIn</span><span class="tag-sub">/in/piyushthakur01</span>
+        </a>
+        <a class="tag" data-key="gh" href="https://github.com/Piyush-Fr" target="_blank" rel="noopener" style="--x:.63;--hang:.33;--sw:5.7s">
+          <canvas class="tag-ico" data-ico="code" aria-hidden="true"></canvas>
+          <span class="tag-name">GitHub</span><span class="tag-sub">/Piyush-Fr</span>
+        </a>
+        <div class="tag tag-plain" style="--x:.86;--hang:.38;--sw:6.6s">
+          <canvas class="tag-ico" data-ico="pin" aria-hidden="true"></canvas>
+          <span class="tag-name">New Delhi</span><span class="tag-sub">India, GMT+5:30</span>
+        </div>
+      </div>
+      <canvas id="conn-fx" class="fine" aria-hidden="true"></canvas>
+      <div class="grit" aria-hidden="true"></div>
+      <div class="hud conn-hud"><p>Chapter 3: say hi</p></div>
+      <p class="conn-toast" id="conn-toast" role="status" aria-live="polite"></p>
+      <div class="title-card" id="conn-title" aria-hidden="true"><span>Chapter 3</span><strong>Say hi</strong></div>
+    </div>
+  </section>
+
+  <canvas id="bats" aria-hidden="true"></canvas>
+  <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute sound" title="Sound (M)">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="waves" d="M11 5.5v1h1v3h-1v1h1v-1h1v-3h-1v-1zM13 3.5v1h1v1h1v5h-1v1h-1v1h1v-1h1v-1h1v-5h-1v-1h-1v-1z"/><path class="cross" d="M11 5h1v1h1v1h1V6h1V5h1v1h-1v1h-1v1h1v1h1v1h-1V9h-1V8h-1v1h-1v1h-1V9h1V8h1V7h-1V6h-1z"/></svg>
+  </button>
+
+  <div class="pad" id="pad" aria-hidden="true">
+    <div class="pad-move"><button type="button" data-k="l" tabindex="-1">&#9664;</button><button type="button" data-k="r" tabindex="-1">&#9654;</button></div>
+    <div class="pad-act"><button type="button" data-k="run" tabindex="-1">Run</button><button type="button" data-k="jump" tabindex="-1">Jump</button></div>
+  </div>
+
+  <script src="main.js?v=52"></script>
+  <link rel="stylesheet" href="pages.css?v=52">
+  <script src="pages-data.js?v=52"></script>
+  <script src="pages.js?v=52"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "piyush-thakur-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Piyush Thakur's portfolio: a game you play through, from a rooftop to a sewer, a neon city and an overgrown factory.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx serve dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
