@@ -985,8 +985,9 @@
     // on a phone (upright or sideways) the sets stand in one long row on the floor and she walks past them (see .wall in style.css)
     const tvW = phone ? SW * 0.66 : Math.min(SW * 0.36, (SH * 0.8 - 110) * 1.3);
     const row = phone || short ? document.querySelectorAll('#wall .tv:not(.catv):not(.dead)').length * (tvW + 14) + SW * 0.34 : 0;
-    const ww = Math.round(finish + (row ? row + SW * 0.7 : SW * 1.45));
-    const exit = ww - SW * 0.25;
+    // with the row, the tunnel opens just past the last set (its mouth is SW * 0.23 wide on a phone, 0.13 sideways)
+    const exit = row ? finish + row - SW * 0.17 + SW * (phone ? 0.23 : 0.13) + SW * 0.06 : finish + SW * 1.2;
+    const ww = Math.round(exit + SW * 0.25);
     Object.assign(L, { ww, fl, drain, pitL, pitR, finish, exit, u, plats });
     for (const el of [world, sewerStage]) { el.style.setProperty('--ww', ww + 'px'); el.style.setProperty('--room', finish + 'px'); }
 
