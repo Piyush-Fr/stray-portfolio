@@ -589,3 +589,7 @@ a.tag:active { translate: -50% 3px; }
   .wall .tv { flex: 0 0 auto; width: min(36vw, (80vh - 110px) * 1.3); transform: rotate(calc(var(--r) * .5)); }
   .wall .tv-name { white-space: nowrap; }
 }
+
+/* who made the music, small at the foot of the last page */
+.music-credit { position: absolute; right: 16px; bottom: 10px; z-index: 6; margin: 0; font-size: 16px; color: #8fa8a1; }
+@media (max-width: 760px) { .music-credit { left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 132px); font-size: 14px; } }

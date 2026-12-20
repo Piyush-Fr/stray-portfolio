@@ -1373,6 +1373,38 @@
   // one switch for every sound in every chapter; remembered between visits, M toggles it too
   let muted = localStorage.getItem('muted') === '1';
   const muteBtn = $('#mute');
+  // background music: one track per chapter, fetched only when that chapter first plays.
+  // Browsers let a page play sound only after a tap or a key, so it waits for the first one.
+  const MUSIC = { hero: 'assets/music/rooftop.mp3', level: 'assets/music/projects.mp3', city: 'assets/music/experience.mp3', connect: 'assets/music/contact.mp3' };
+  const bgm = new Audio(); bgm.loop = true; bgm.preload = 'none'; bgm.volume = 0.45;
+  let bgmOn = null, bgmOk = false;
+  function syncMusic() {
+    const want = muted || !bgmOk || wipe || !litAt ? null : scene;   // silent while the bats cross
+    if (want === bgmOn) return;
+    bgmOn = want;
+    if (!want) { bgm.pause(); return; }
+    if (!bgm.src.endsWith(MUSIC[want])) bgm.src = MUSIC[want];       // a new chapter starts its track from the top
+    bgm.play().catch(() => {});                                       // a missing file just means no music
+  }
+  for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { bgmOk = true; syncMusic(); }, { passive: true });
+  // the bats' sting: a quick climbing arpeggio on square waves, like an old handheld finding an item
+  function batJingle() {
+    if (muted) return;
+    try {
+      actx = actx || new AudioContext();
+      const t = actx.currentTime + 0.02, out = actx.createGain();
+      out.gain.value = 0.09; out.connect(actx.destination);
+      const note = (f, at, len, type = 'square', vol = 1) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(vol, t + at); g.gain.setValueAtTime(vol, t + at + len * 0.7); g.gain.linearRampToValueAtTime(0, t + at + len);
+        o.connect(g).connect(out); o.start(t + at); o.stop(t + at + len + 0.02);
+      };
+      [[523.25, 0], [659.25, 0.07], [783.99, 0.14], [1046.5, 0.21], [880, 0.3], [1174.66, 0.37]].forEach(([f, at]) => note(f, at, 0.08));
+      note(1046.5, 0.46, 0.42); note(1318.51, 0.46, 0.42, 'square', 0.5);   // the held chord at the end
+      note(130.81, 0.46, 0.42, 'triangle', 1.6);                            // and a bass note under it
+    } catch { /* no sound, no matter */ }
+  }
   function setMuted(m) {
     muted = m;
     localStorage.setItem('muted', m ? '1' : '0');
@@ -1380,6 +1412,7 @@
     muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound');
     muteBtn.classList.toggle('off', m);
     if (actx) (m ? actx.suspend() : actx.resume()).catch(() => {});
+    if (bgmOk) syncMusic();
   }
   setMuted(muted);
   muteBtn.addEventListener('click', () => { setMuted(!muted); muteBtn.blur(); });
@@ -1536,6 +1569,7 @@
     for (let i = 0; i < 36; i++) crowsIn.push({ x: w * 1.35 + R() * w * 0.7, y: R() * h * 0.9, v: (0.95 + R() * 0.35) * w, s: R() < 0.2 ? 3 : 2, ph: R() * 3 });
     wipe = { t: 0, bats, crowsIn, w, h, swapped: false, after };
     batCanvas.classList.add('on');
+    syncMusic(); batJingle();                               // the music cuts out the moment the bats come
   }
   function drawBat(bx, x, y, s, f) {
     // wing tips up, level, down, level: four held frames
@@ -3253,6 +3287,7 @@
       requestAnimationFrame(frame);
       return;
     }
+    syncMusic();
 
     const t = now - litAt;
     level = RM ? 1 : step(SEQ, t);
