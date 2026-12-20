@@ -1728,12 +1728,14 @@
     /* where the boards go (CSS px) */
     const boards = [];
     if (phone) {
-      const xl = CW * 0.05, xr = CW * 0.95;
-      boards.push({ id: 'aig', q: quad(xl, xr, CHt * 0.16, CHt * 0.115, CHt * 0.09), plate: 0.8 });
-      boards.push({ id: 'criv', q: quad(xl, xr, CHt * 0.395, CHt * 0.09, CHt * 0.115), plate: 0.8 });
+      // two smaller boards, one hung on the left and one on the right, each tilted toward the middle
+      const bw = CW * 0.7, bh = Math.min(CHt * 0.085, bw / 2.7);
+      boards.push({ id: 'aig', q: quad(CW * 0.04, CW * 0.04 + bw, CHt * 0.15, bh, bh * 0.82), plate: 0.85 });
+      boards.push({ id: 'criv', q: quad(CW * 0.96 - bw, CW * 0.96, CHt * 0.37, bh * 0.82, bh), plate: 0.85 });
     } else {
-      const bh = CHt * 0.25, bw = Math.min(CW * 0.44, bh * 2.5);
-      boards.push({ id: 'aig', q: quad(CW * 0.035, CW * 0.035 + bw, CHt * 0.205, bh, bh * 0.7), plate: 0.5 });
+      const bh = CHt * (short ? 0.22 : 0.25), bw = Math.min(CW * 0.44, bh * 2.5);
+      // on a low screen the first board hangs below the chapter title instead of behind it
+      boards.push({ id: 'aig', q: quad(CW * 0.035, CW * 0.035 + bw, short ? 58 + bh / 2 : CHt * 0.205, bh, bh * 0.7), plate: 0.5 });
       boards.push({ id: 'criv', q: quad(CW * 0.965 - bw, CW * 0.965, CHt * 0.41, bh * 0.7, bh), plate: 0.5 });
     }
     for (const b of boards) {
@@ -3237,15 +3239,28 @@
   addEventListener('blur', release);
   document.addEventListener('visibilitychange', release);
   // the touch pad: hold a button the way you would hold a key
+  // Run held on its own runs her the way she is facing, so running and jumping take two thumbs, not three
+  let autoK = null;
+  const dropAuto = () => { if (autoK) { keys[autoK] = false; autoK = null; } };
   for (const b of document.querySelectorAll('#pad button')) {
     const k = b.dataset.k;
     const down = (e) => {
       e.preventDefault(); b.classList.add('down');
-      if (k === 'jump') { const who = activeCat(); if (who) { jump(who); who.entered = true; } } else keys[k] = true;
+      if (k === 'jump') { const who = activeCat(); if (who) { jump(who); who.entered = true; } return; }
+      if (k === 'run') {
+        keys.run = true;
+        if (!keys.l && !keys.r) { const who = activeCat() || cat; autoK = who.dir < 0 ? 'l' : 'r'; keys[autoK] = true; }
+      } else { dropAuto(); keys[k] = true; }
     };
-    const up = () => { b.classList.remove('down'); if (k !== 'jump') keys[k] = false; };
+    const up = () => {
+      b.classList.remove('down');
+      if (k === 'run') { keys.run = false; dropAuto(); } else if (k !== 'jump') keys[k] = false;
+    };
     b.addEventListener('pointerdown', down);
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, up);
+    // a held thumb must never open the browser's copy and select menu
+    b.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
   }
   addEventListener('wheel', (e) => { if (!e.target.closest?.('.case, .bill')) e.preventDefault(); }, { passive: false }); // the project and experience pages scroll
   addEventListener('pointermove', (e) => {
@@ -3254,8 +3269,9 @@
   });
   let resizeT, lastW = innerWidth;
   addEventListener('resize', () => {
-    // phones fire resize when the toolbar slides; only rebuild on real width changes
-    if (phone && innerWidth === lastW) return;
+    // phones and tablets fire resize whenever a browser toolbar slides in or out (upright or sideways);
+    // rebuilding then would tear down the chapter she is in, so only a real width change rebuilds
+    if ((phone || short || matchMedia('(hover: none)').matches) && innerWidth === lastW) return;
     lastW = innerWidth;
     clearTimeout(resizeT); resizeT = setTimeout(layout, 150);
   });
