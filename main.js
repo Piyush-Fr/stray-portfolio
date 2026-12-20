@@ -1375,7 +1375,7 @@
   const muteBtn = $('#mute');
   // background music: one track per chapter, fetched only when that chapter first plays.
   // Browsers let a page play sound only after a tap or a key, so it waits for the first one.
-  const MUSIC = { hero: 'assets/music/rooftop.mp3', level: 'assets/music/projects.mp3', city: 'assets/music/experience.mp3', connect: 'assets/music/contact.mp3' };
+  const MUSIC = { hero: 'assets/music/rooftop.mp3?v=2', level: 'assets/music/projects.mp3?v=2', city: 'assets/music/experience.mp3?v=2', connect: 'assets/music/contact.mp3?v=2' };
   const bgm = new Audio(); bgm.loop = true; bgm.preload = 'none'; bgm.volume = 0.45;
   let bgmOn = null, bgmOk = false;
   function syncMusic() {
